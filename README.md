@@ -21,6 +21,7 @@ This repository contains public documentation only. It does not include plugin s
 
 - [Quick Start](docs/quick-start.md)
 - [Blueprint Workflow](docs/blueprint-workflow.md)
+- [Editor Mode](docs/editor-mode.md)
 - [Networking](docs/networking.md)
 - [Debris and Instancing](docs/debris-and-instancing.md)
 - [Performance and Packaging](docs/performance-and-packaging.md)
