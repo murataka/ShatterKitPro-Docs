@@ -21,6 +21,8 @@ Recommended starting point:
 - Raise concurrency only after measuring frame time on the target platform.
 - Keep expensive collision rebuilds deferred or grouped when possible.
 
+`SKP Max Concurrent Operations` is a throttle, not a promise that all work is free. Higher values can improve throughput, but too much parallel work can still pressure CPU, memory, collision rebuilds, render updates, and final game-thread application.
+
 ## Packaging Notes
 
 The v0.2.8 plugin descriptor lists these supported target platforms:
@@ -31,6 +33,21 @@ The v0.2.8 plugin descriptor lists these supported target platforms:
 
 The marketplace package should be built with the Unreal Engine BuildPlugin workflow for the target engine version and platform SDKs.
 
+Checklist:
+
+- Build each Fab project version with the same Unreal Engine version listed on the Fab form.
+- Install optional platform SDK/toolchains before validating Android or Linux support.
+- Keep `PlatformAllowList` or `PlatformDenyList` on every `.uplugin` module.
+- Keep private project files, package links, and credentials out of public docs.
+- Verify the documentation URL and support URL are public.
+- Test both PIE and packaged builds when using custom `ToolStaticMesh` cutters.
+
+Custom tool meshes:
+
+- Reference or otherwise cook the mesh asset used as `ToolStaticMesh`.
+- Add replicated tool meshes to the relevant target whitelist for multiplayer.
+- If a tool mesh is missing in a packaged build, the runtime may fall back to bounds/default cutter behavior.
+
 ## Dependencies
 
 The following Unreal Engine plugins are required:
@@ -39,4 +56,3 @@ The following Unreal Engine plugins are required:
 - GeometryProcessing
 - EnhancedInput
 - ProceduralMeshComponent
-

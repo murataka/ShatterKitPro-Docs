@@ -14,7 +14,7 @@ Use islands for:
 
 ## Small Debris
 
-Small debris is used for impact detail. It can be generated when a hit happens, according to the selected debris policy.
+Small debris is used for impact detail. It can be generated when a hit happens, according to the selected `ESKitSmallDebrisSpawnPolicy`.
 
 Use small debris for:
 
@@ -35,8 +35,14 @@ Good candidates:
 
 ## Choosing a Policy
 
-- Always spawn small debris: best for demos and hero moments.
-- Spawn only when a big part is destroyed: good default for gameplay.
-- Rare random debris: useful for large worlds.
-- Selected groups only: use when only some materials should emit debris.
+- `Always`: best for demos and hero moments.
+- `OnlyWhenBigPartDestroyed`: good default for gameplay when debris should imply a meaningful break.
+- `RareRandom`: useful for large worlds and repeated hits; the chance is deterministic per hit input.
+- `SelectedGroupsOnly`: use when only some actors, components, or target groups should emit debris.
 
+## Practical Notes
+
+- Small debris is visual feedback; large separated pieces are islands.
+- ISM/HISM and regular static mesh conversion paths both route through the same gameplay request, but targets must be convertible or registered for destruction.
+- In multiplayer, avoid replicating every small debris fragment. Replicate the destruction event and let clients spawn local visual debris from the same policy.
+- In packaged builds, make sure debris meshes and custom tool meshes are referenced by cooked content.

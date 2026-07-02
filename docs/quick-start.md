@@ -24,6 +24,8 @@ Important target settings:
 - Collision rebuild: enabled when the target needs gameplay collision after the hit.
 - Debris policy: choose the behavior that matches the target and game mode.
 
+For a fast smoke test, place the supplied `TestActor` demo Blueprint in a level and aim it at a destructible target. The Blueprint is documented directly in its Event Graph and shows the minimal camera-trace-to-destruction flow.
+
 ## 3. Add a Tool
 
 A tool is the volume used for the boolean operation. Typical tools are:
@@ -36,17 +38,20 @@ For impact gameplay, keep the tool transform centered near the hit point and ori
 
 ## 4. Request Destruction
 
-Use the Blueprint hit request node or the gameplay helper library to request destruction.
+Use the `RequestDestruction (Hit)` Blueprint node or the gameplay helper library to request destruction.
 
 Common inputs:
 
 - Hit result.
-- Tool static mesh or procedural tool shape.
+- Tool half extent in cm.
+- Optional tool static mesh.
 - Tool world transform.
 - Operation, usually Subtract for destruction.
 - Impact speed.
 - Debris policy.
 - Ignore actor or instigator when needed.
+
+The default node behavior uses a simple box cutter derived from `ToolHalfExtentCm`. If a `ToolStaticMesh` is supplied, make sure the mesh is referenced by cooked content and is allowed by the target's network tool mesh whitelist when used in multiplayer.
 
 ## 5. Test in PIE
 
@@ -57,3 +62,4 @@ Use Play In Editor and hit the target from multiple points. Expected behavior:
 - Small debris appears according to the selected debris policy.
 - The operation should not repair or undo previous hits.
 
+Then test a packaged build. If the editor and packaged build differ, first check whether the custom tool mesh is cooked, referenced, and allowed for runtime/network use.

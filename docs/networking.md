@@ -33,7 +33,8 @@ Runtime mesh results can be expensive to transmit. Replicating compact events le
 ## Practical Guidance
 
 - Keep tool meshes stable and whitelisted when using replicated tools.
+- Add custom `ToolStaticMesh` assets to cooked content and to the target/network tool mesh whitelist.
 - Prefer deterministic destruction settings for multiplayer.
 - Avoid client-only target state changes that are not driven by the replicated event stream.
+- Treat small debris as client-local visual feedback where possible.
 - Test join-in-progress behavior for gameplay modes that require persistent destruction history.
-
