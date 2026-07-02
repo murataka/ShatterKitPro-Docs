@@ -4,6 +4,8 @@ ShatterKit Pro includes an editor-only mode named `ShatterkitPro Targets`. It is
 
 This mode is part of the `ShatterkitProEditor` module. It is not used in packaged games.
 
+The main purpose of the editor mode is to prepare actors for the simple runtime Blueprint workflow. Designers can right-click selected objects, add them to ShatterKit targets or target groups, and then let gameplay call `RequestDestruction (Hit)` at runtime. The runtime call will operate on eligible marked/grouped targets without requiring users to manually call additional low-level functions.
+
 ## Opening The Mode
 
 Open the editor mode from Unreal's Modes panel and select `ShatterkitPro Targets`.
@@ -47,6 +49,8 @@ Available actions:
 - `Create Target Manager`: spawns a Target Manager when the level does not already have one.
 
 Group names are collected from the manager default group, selected actor/component tags, existing target tags, pending static mesh tags, and enabled target entries.
+
+After actors are added this way, Blueprint gameplay can use a single `RequestDestruction (Hit)` call to affect them. The included `TestActor` Blueprint class is the recommended reference for this wiring.
 
 ## Hard Exclude
 
@@ -111,7 +115,10 @@ The mode also registers a hidden `ShatterkitPro Viewport` tab used internally by
 6. Use `Hard Exclude Selected from Destruction` for floors, non-gameplay meshes, and protected props.
 7. Add custom tool meshes in the `Tool Meshes` panel when using custom `ToolStaticMesh` cutters.
 8. Save the level.
-9. Test with `RequestDestruction (Hit)` in PIE and in a packaged build.
+9. Call `RequestDestruction (Hit)` from gameplay Blueprint at runtime.
+10. Test in PIE and in a packaged build.
+
+For most projects, this is the complete authoring loop. The user marks targets in editor mode and calls `RequestDestruction (Hit)` at runtime. Advanced helper functions are optional and are not required for the current stable workflow.
 
 ## Troubleshooting
 

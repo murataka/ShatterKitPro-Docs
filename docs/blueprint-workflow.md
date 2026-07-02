@@ -2,14 +2,19 @@
 
 ShatterKit Pro is designed so common runtime destruction can be driven from Blueprint.
 
+For the current stable workflow, `RequestDestruction (Hit)` is the main Blueprint function you need. Call it from any runtime gameplay moment where you have a hit result, such as weapon fire, projectile impact, melee overlap, or a scripted event. ShatterKit Pro will process actors that have been marked as targets or assigned to target groups with the `ShatterkitPro Targets` editor mode.
+
+In normal Blueprint usage, you should not need to call extra low-level ShatterKit functions. Add destructible actors to target groups in the editor, then call `RequestDestruction (Hit)` at runtime with the hit and tool settings. For a working reference, inspect the included `TestActor` Blueprint class and its documented Event Graph.
+
 ## Recommended Flow
 
-1. Line trace or overlap to get a hit.
-2. Build a tool transform from the hit location and direction.
-3. Select the boolean operation, usually Subtract.
-4. Choose the debris policy.
-5. Call `RequestDestruction (Hit)`.
-6. Let the target apply the boolean, split islands, and spawn debris.
+1. Enter `ShatterkitPro Targets` editor mode.
+2. Right-click selected actors and add them to ShatterKit targets or target groups.
+3. Line trace or overlap at runtime to get a hit.
+4. Build a tool transform from the hit location and direction.
+5. Select the boolean operation, usually Subtract.
+6. Call `RequestDestruction (Hit)`.
+7. Let the target apply the boolean, split islands, and spawn debris.
 
 The included `TestActor` Blueprint demonstrates this flow with a left mouse button input, camera trace, branch on trace hit, and a single `RequestDestruction (Hit)` call. Its Event Graph contains in-editor comment blocks explaining the setup.
 
@@ -29,6 +34,8 @@ Common fields on the node:
 - `ToolWorldTransform`: world-space cutter location, rotation, and scale.
 
 Older documentation may mention a `Spawn Extra Debris` boolean. In v0.2.8, that control is replaced by the explicit small debris policy enum.
+
+The function is intentionally high level. It resolves the hit target, applies the configured boolean operation, handles eligible ShatterKit target groups, and routes the operation through the runtime destruction pipeline. For the stable Blueprint workflow, this is the function to call; additional lower-level helpers are mainly for advanced integrations and future versions.
 
 ## Debris Policy
 
@@ -51,6 +58,8 @@ Target groups let designers apply defaults to multiple actors:
 - Generic destructible props.
 
 Groups can control collision, simplification, conversion behavior, and destruction defaults.
+
+The intended designer workflow is simple: use `ShatterkitPro Targets` editor mode, right-click selected actors, add them to the desired target group, save the level, and trigger `RequestDestruction (Hit)` at runtime. The Blueprint call does not require the user to manually find or manage every grouped object.
 
 ## Designer Notes
 

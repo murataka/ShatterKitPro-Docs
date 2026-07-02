@@ -26,6 +26,8 @@ Important target settings:
 
 For a fast smoke test, place the supplied `TestActor` demo Blueprint in a level and aim it at a destructible target. The Blueprint is documented directly in its Event Graph and shows the minimal camera-trace-to-destruction flow.
 
+The easiest production setup is to open `ShatterkitPro Targets` editor mode, right-click the actors that should be destructible, and add them to a target group. Those grouped targets are then eligible for runtime destruction requests.
+
 ## 3. Add a Tool
 
 A tool is the volume used for the boolean operation. Typical tools are:
@@ -40,6 +42,8 @@ For impact gameplay, keep the tool transform centered near the hit point and ori
 
 Use the `RequestDestruction (Hit)` Blueprint node or the gameplay helper library to request destruction.
 
+`RequestDestruction (Hit)` is the primary runtime entry point. You can call it whenever gameplay has a meaningful hit result: player fire, projectile impact, overlap damage, scripted tools, or test input. If the hit intersects an actor that was added to ShatterKit targets or target groups through the editor mode, ShatterKit Pro handles the destruction pipeline from that single call.
+
 Common inputs:
 
 - Hit result.
@@ -52,6 +56,8 @@ Common inputs:
 - Ignore actor or instigator when needed.
 
 The default node behavior uses a simple box cutter derived from `ToolHalfExtentCm`. If a `ToolStaticMesh` is supplied, make sure the mesh is referenced by cooked content and is allowed by the target's network tool mesh whitelist when used in multiplayer.
+
+For the current stable Blueprint workflow, users usually do not need any extra ShatterKit function beyond `RequestDestruction (Hit)`. Use the included `TestActor` Blueprint class as the reference implementation.
 
 ## 5. Test in PIE
 
