@@ -25,6 +25,7 @@ This repository contains public documentation only. It does not include plugin s
 - [Networking](docs/networking.md)
 - [Debris and Instancing](docs/debris-and-instancing.md)
 - [Performance and Packaging](docs/performance-and-packaging.md)
+- [Frequently Asked Questions](docs/faq.md)
 - [Release Notes](docs/release-notes.md)
 - [Support](docs/support.md)
 
