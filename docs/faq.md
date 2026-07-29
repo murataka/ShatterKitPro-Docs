@@ -8,7 +8,7 @@ ShatterKit Pro is an Unreal Engine plugin for runtime mesh boolean operations an
 
 ### Which Unreal Engine versions are supported?
 
-ShatterKit Pro v0.3.2 targets Unreal Engine 5.5, 5.6, 5.7, and 5.8. Install the package built for the exact Unreal Engine version used by your project; do not copy binaries from a different engine version.
+ShatterKit Pro v0.3.3 targets Unreal Engine 5.5, 5.6, 5.7, and 5.8. Install the package built for the exact Unreal Engine version used by your project; do not copy binaries from a different engine version.
 
 ### Which target platforms are supported?
 
@@ -136,7 +136,7 @@ Projects that require persistent late-join state should test and design around t
 
 ### Are individual instanced dynamic mesh conversions supported in multiplayer?
 
-Yes, for the supported v0.3.2 conversion path. The server authorizes the hit, the same source ISM/HISM instance is hidden on each client, and clients rebuild the converted Dynamic Mesh baseline before applying the replicated Boolean event. Test project-specific collision profiles and join-in-progress requirements in a packaged multiplayer build.
+Yes. The server authorizes the hit, the same source ISM/HISM instance is hidden on each client, and clients rebuild the converted Dynamic Mesh baseline before applying the replicated Boolean event. Version 0.3.3 also registers that reconstructed runtime target on clients so later destruction events continue to resolve after the first hit. Test project-specific collision profiles and join-in-progress requirements in a packaged multiplayer build.
 
 ### Why can deterministic debris still differ from authoritative physics?
 

@@ -1,5 +1,20 @@
 # Release Notes
 
+## v0.3.3
+
+Highlights:
+
+- Fixes client-side registration of replicated runtime-converted Dynamic Mesh targets so repeated multiplayer destruction continues after the first accepted hit.
+- Keeps the exact-instance conversion, scale-consistent runtime CSG, deterministic detached-piece presentation, runtime Voronoi fracture, presets, and LargeScale content prepared during the v0.3.2 development cycle.
+- Rebuilds engine-matched Fab packages for Unreal Engine 5.5, 5.6, 5.7, and 5.8.
+
+Compatibility and upgrade notes:
+
+- Plugin descriptor version is `13`; public version is `0.3.3`.
+- Internal API patch version is `1.3.13`.
+- Use the package matching the project's exact Unreal Engine version.
+- Recompile C++ projects and re-test project-specific multiplayer authority, collision profiles, and join-in-progress behavior after upgrading.
+
 ## v0.3.2
 
 Highlights:
@@ -7,7 +22,6 @@ Highlights:
 - Adds the interactive LargeScale Level Design district for zero-prep HISM façade destruction.
 - Adds five editable RequestDestruction presets plus Interactive Range, Material Gallery, and Mixed Arena showcase maps, including thin hollow sphere and cylinder targets.
 - Makes exact ISM/HISM instance conversion available through the replicated destruction path.
-- Fixes client-side registration of replicated runtime-converted Dynamic Mesh targets so repeated multiplayer destruction continues after the first accepted hit.
 - Bakes non-unit instance scale into converted mesh vertices so world-space CSG remains consistent from every hit direction.
 - Makes client-local detached-piece motion deterministic with a shared event frame, stable seeds, fixed-step simulation, and consistent source/parent collision filtering.
 - Keeps cosmetic pieces local instead of adding per-frame transform and velocity replication.

@@ -79,6 +79,8 @@ The intended designer workflow is simple: use `ShatterkitPro Targets` editor mod
 
 In v0.3.2 this path supports the replicated destruction flow: the server authorizes the request, clients hide the same source instance, rebuild the converted baseline, and apply the same Boolean event locally.
 
+Version 0.3.3 also registers the reconstructed client target for subsequent replicated hits, fixing the case where multiplayer destruction could stop after the first accepted request.
+
 Non-unit instance scale is baked into the converted mesh while the runtime actor stays at unit scale. This keeps side impacts and other world-space CSG operations consistent with the visible pre-scaled source.
 
 ## Designer Notes

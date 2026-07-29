@@ -35,7 +35,7 @@ This repository contains public documentation only. It does not include plugin s
 
 ## Requirements
 
-ShatterKit Pro v0.3.2 is packaged as an Unreal Engine code plugin and depends on these Unreal Engine plugins:
+ShatterKit Pro v0.3.3 is packaged as an Unreal Engine code plugin and depends on these Unreal Engine plugins:
 
 - GeometryScripting
 - GeometryProcessing
@@ -61,4 +61,4 @@ In gameplay, a hit request normally carries impact data, a tool transform, opera
 
 ## Documentation Status
 
-These docs cover the public v0.3.2 feature set and will be updated as the Fab listing and plugin releases evolve.
+These docs cover the public v0.3.3 feature set and will be updated as the Fab listing and plugin releases evolve.

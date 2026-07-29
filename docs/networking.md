@@ -38,6 +38,8 @@ Detached cosmetic pieces do not add per-frame transform replication. Each client
 
 In v0.3.2 the server can authorize exact-instance conversion for supported ISM/HISM and ShatterKit instanced dynamic mesh sources. The event identifies the source instance, clients hide the same instance, and the converted Dynamic Mesh baseline is reconstructed before the Boolean event is applied.
 
+Version 0.3.3 registers that reconstructed runtime target with the client target subsystem and manager. Later replicated destruction events can therefore resolve and modify the same target instead of stopping after the first accepted hit.
+
 Scaled source instances are rebuilt from the same baked scale on every peer. Detached local pieces ignore the converted source and surviving parent during their cosmetic trace simulation, avoiding different collision-cook timing from changing their trajectories.
 
 ## Practical Guidance
