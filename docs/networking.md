@@ -24,11 +24,21 @@ Typical replicated event data includes:
 - Tool mesh id or tool settings.
 - Boolean operation.
 - Seed or deterministic operation data when needed.
+- A shared simulation start frame for client-local detached pieces.
+- Source instance/collision identity for converted ISM/HISM targets.
 - Material or group filters when used.
 
 ## Why This Matters
 
 Runtime mesh results can be expensive to transmit. Replicating compact events lets the game keep destruction synchronized while avoiding large per-hit mesh payloads.
+
+Detached cosmetic pieces do not add per-frame transform replication. Each client simulates them locally from the shared event input. The v0.3.2 fix adds only per-event timing and source identity; it does not introduce a debris movement RPC or tick stream.
+
+## Instanced Targets
+
+In v0.3.2 the server can authorize exact-instance conversion for supported ISM/HISM and ShatterKit instanced dynamic mesh sources. The event identifies the source instance, clients hide the same instance, and the converted Dynamic Mesh baseline is reconstructed before the Boolean event is applied.
+
+Scaled source instances are rebuilt from the same baked scale on every peer. Detached local pieces ignore the converted source and surviving parent during their cosmetic trace simulation, avoiding different collision-cook timing from changing their trajectories.
 
 ## Practical Guidance
 
@@ -38,3 +48,5 @@ Runtime mesh results can be expensive to transmit. Replicating compact events le
 - Avoid client-only target state changes that are not driven by the replicated event stream.
 - Treat small debris as client-local visual feedback where possible.
 - Test join-in-progress behavior for gameplay modes that require persistent destruction history.
+- Keep gameplay-critical rigid-body state server-authoritative; deterministic cosmetic debris is not a replacement for authoritative Chaos replication.
+- Profile event bandwidth at the project's real destruction rate and player count. The compact event model avoids per-tick debris traffic, but total server outgoing traffic still scales with accepted events and connections.

@@ -33,9 +33,21 @@ Common fields on the node:
 - `ToolStaticMesh`: optional custom cutter mesh.
 - `ToolWorldTransform`: world-space cutter location, rotation, and scale.
 
-Older documentation may mention a `Spawn Extra Debris` boolean. In v0.2.8, that control is replaced by the explicit small debris policy enum.
+Older documentation may mention a `Spawn Extra Debris` boolean. Since v0.2.8, that control has been replaced by the explicit small debris policy enum.
 
 The function is intentionally high level. It resolves the hit target, applies the configured boolean operation, handles eligible ShatterKit target groups, and routes the operation through the runtime destruction pipeline. For the stable Blueprint workflow, this is the function to call; additional lower-level helpers are mainly for advanced integrations and future versions.
+
+## Presets and Editable Defaults
+
+`Make Request Destruction Preset` provides five starting configurations:
+
+- `Balanced`: general-purpose subtraction and splitting.
+- `Projectile`: small repeatable hits.
+- `Explosion`: a larger radial-style cut with stronger debris behavior.
+- `Breach`: a deep structural opening.
+- `Precision Cut`: a controlled shallow cut with persistent pieces.
+
+The returned config is an ordinary Blueprint struct. Change its operation, tool shape/depth, debris policy, collision policy, queue priority, conversion rules, or cleanup behavior before calling `RequestDestruction (Hit)`. Projects can also store a configured struct as a Blueprint variable and expose its fields in Class Defaults.
 
 ## Debris Policy
 
@@ -61,6 +73,14 @@ Groups can control collision, simplification, conversion behavior, and destructi
 
 The intended designer workflow is simple: use `ShatterkitPro Targets` editor mode, right-click selected actors, add them to the desired target group, save the level, and trigger `RequestDestruction (Hit)` at runtime. The Blueprint call does not require the user to manually find or manage every grouped object.
 
+## Instanced Dynamic Mesh Hits
+
+`RequestDestruction (Hit)` can resolve an individual ISM/HISM or ShatterKit instanced dynamic mesh instance from the impact point, remove that exact source instance, and convert it to a dynamic destruction target.
+
+In v0.3.2 this path supports the replicated destruction flow: the server authorizes the request, clients hide the same source instance, rebuild the converted baseline, and apply the same Boolean event locally.
+
+Non-unit instance scale is baked into the converted mesh while the runtime actor stays at unit scale. This keeps side impacts and other world-space CSG operations consistent with the visible pre-scaled source.
+
 ## Designer Notes
 
 - Prefer tool sizes that visually match the projectile or hit object.
@@ -68,3 +88,4 @@ The intended designer workflow is simple: use `ShatterkitPro Targets` editor mod
 - Keep collision rebuild settings conservative for high-frequency hits.
 - Use queueing when many hits can happen in the same frame.
 - Test packaged builds as well as PIE, especially when using complex source meshes.
+- Inspect the editable RequestDestruction preset and LargeScale showcase Blueprints before creating a project-specific controller from scratch.

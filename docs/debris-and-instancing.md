@@ -16,6 +16,8 @@ Use islands for:
 
 Small debris is used for impact detail. It can be generated when a hit happens, according to the selected `ESKitSmallDebrisSpawnPolicy`.
 
+When target-material debris and hit-material preference are enabled, ShatterKit Pro selects the material from the dynamic-mesh triangle nearest the impact point. If that triangle or material cannot be resolved, material slot zero remains the fallback.
+
 Use small debris for:
 
 - Dust-like visual breakup.
@@ -32,6 +34,18 @@ Good candidates:
 - Small cube debris.
 - Repeated chip fragments.
 - Short-lived impact scatter.
+
+Instanced dynamic mesh actors can also store an authored array of initial component-local transforms. The array is restored during runtime preparation and rebuilds; when it is empty, the actor keeps the legacy single identity instance.
+
+Individual ISM/HISM and ShatterKit instanced dynamic mesh instances can be selected from a hit location and converted into a destructible Dynamic Mesh target. In v0.3.2 the replicated path hides the same exact source instance and rebuilds the converted baseline on each client.
+
+Instance scale is baked into the runtime mesh during conversion. The converted actor remains at unit scale so Boolean results match the visible pre-scaled source from every hit direction.
+
+## Detached-Piece Motion
+
+Detached split pieces use ShatterKit Pro's lightweight kinematic simple-physics path by default; they are not automatically Chaos rigid bodies. The motion applies gravity, drag, angular velocity, bounce, friction, and trace-based world collision.
+
+In multiplayer these cosmetic pieces remain local instead of replicating transform and velocity every tick. A shared event frame, stable seed, fixed-step integration, and consistent collision exclusions keep the result deterministic across clients. Use a project-owned authoritative physics solution when detached pieces must push players, carry gameplay state, or participate in server-authoritative rigid-body interactions.
 
 ## Choosing a Policy
 

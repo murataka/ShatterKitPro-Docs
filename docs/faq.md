@@ -8,7 +8,7 @@ ShatterKit Pro is an Unreal Engine plugin for runtime mesh boolean operations an
 
 ### Which Unreal Engine versions are supported?
 
-The current ShatterKit Pro v0.3.1 packages support Unreal Engine 5.5, 5.6, 5.7, and 5.8. Install the package that matches the exact Unreal Engine version used by your project.
+ShatterKit Pro v0.3.2 targets Unreal Engine 5.5, 5.6, 5.7, and 5.8. Install the package built for the exact Unreal Engine version used by your project; do not copy binaries from a different engine version.
 
 ### Which target platforms are supported?
 
@@ -24,7 +24,11 @@ No. The distributable samples use ShatterKit Pro content and Unreal Engine asset
 
 ### What sample content is included?
 
-The customer-facing content includes Destruction Lab, Shatter Rush ASMR, Nanite Showcase, and the Blueprint-only Explosion Film sequence. These samples demonstrate gameplay tools, performance testing, runtime conversion, cinematic destruction, materials, debris, and island splitting.
+The customer-facing content includes 13 maps: Destruction Lab, Shatter Rush ASMR, Nanite Showcase, the Blueprint-only Explosion Film sequence, five individual RequestDestruction preset maps, an Interactive Range, Material Gallery, Mixed Arena, and the LargeScale Level Design district.
+
+### Does ShatterKit Pro require prechunking or destruction Data Assets?
+
+No. The primary runtime workflow performs CSG when a hit is accepted. Designers can place or instance level geometry, obtain a `Hit Result`, and call `RequestDestruction (Hit)` without generating a prechunk asset for every level revision. Optional authoring and prefracture tools can still be used when a project explicitly wants a prepared workflow.
 
 ## Setup and Blueprint Usage
 
@@ -39,6 +43,14 @@ No. ShatterKit Pro can register ordinary static meshes as targets and convert el
 ### Which Blueprint node should I use?
 
 For the normal gameplay workflow, use `RequestDestruction (Hit)`. It accepts the hit result, tool size or optional tool mesh, tool transform, boolean configuration, impact settings, collision settings, and debris policy. The included `TestActor` Blueprint is the minimal reference implementation.
+
+### Do I have to fill every RequestDestruction parameter?
+
+No. The node and config struct have usable defaults. `Make Request Destruction Preset` also provides Balanced, Projectile, Explosion, Breach, and Precision Cut starting points. The returned config remains fully editable in Blueprint, so projects can override only the fields they need.
+
+### Can I modify the supplied showcases in Blueprint?
+
+Yes. The RequestDestruction preset showcase base and variants expose their request config, target shape, dimensions, shell thickness, materials, reset behavior, and trigger flow through readable Blueprints. The LargeScale level and controller also ship as Blueprint assets over reusable low-level runtime code.
 
 ### Can I use custom cutter shapes?
 
@@ -68,13 +80,21 @@ Check the following:
 
 This usually means the tool volume covers most of the target, the source mesh is thin or not watertight, or automatic cleanup removes the remaining pieces. Reduce the tool size, give thin surfaces usable thickness, inspect normals and open boundaries, keep the largest island in the target, and disable automatic split-piece cleanup when surviving chunks must remain.
 
+### Are scaled or non-uniformly scaled instances supported?
+
+Yes. During instance conversion, v0.3.2 bakes the source instance scale into the Dynamic Mesh vertices and keeps the runtime actor at unit scale. Runtime CSG therefore matches the visible pre-scaled shape, including side impacts, instead of stretching the cut according to the original actor scale.
+
 ### What is the difference between islands and small debris?
 
 Islands are disconnected parts of the boolean result and can remain as meaningful dynamic pieces with collision. Small debris is optional impact detail intended for short-lived, GPU-friendly fragments. Use islands for gameplay-relevant chunks and debris for visual feedback.
 
 ### Can detached pieces remain destructible?
 
-Yes. Keep automatic cleanup disabled when persistent split islands should remain in the world. ShatterKit Pro v0.3.1 no longer applies an unconditional five-second lifespan to those pieces. Explicit cleanup settings should be used when a project wants temporary fragments.
+Yes. Keep automatic cleanup disabled when persistent split islands should remain in the world. ShatterKit Pro no longer applies an unconditional five-second lifespan to those pieces. Explicit cleanup settings should be used when a project wants temporary fragments.
+
+### Are detached pieces animated by Chaos physics?
+
+Not by default. ShatterKit Pro uses a lightweight kinematic simple-physics component for split-piece motion: gravity, drag, spin, bounce, friction, and trace-based world collision. This is efficient and deterministic for cosmetic debris. Use project-owned authoritative Chaos actors when fragments must physically affect gameplay.
 
 ### Does ShatterKit Pro preserve materials?
 
@@ -89,6 +109,14 @@ Use the least expensive collision mode that satisfies gameplay. `ComplexAsSimple
 ### Is destruction replicated?
 
 Yes. The intended flow is server-authoritative: the server accepts the gameplay event and replicates compact destruction data, while each client applies the same runtime operation locally. ShatterKit Pro does not send a complete replacement mesh for every hit.
+
+### Are detached pieces replicated every frame?
+
+No. Cosmetic split pieces are client-local. Clients receive the same destruction event and use a shared start frame, stable seed, and fixed-step simulation to produce matching motion without continuously replicating every piece transform and velocity.
+
+### How much network traffic did deterministic debris add?
+
+It adds timing and source-collision identity to the accepted destruction event, not a per-tick movement stream. Normal gameplay impact is small. Projects producing hundreds of accepted destruction events per second should still profile total outgoing bandwidth with Unreal Network Profiler because event traffic scales with both event rate and client count.
 
 ### Does ShatterKit Pro replicate my inventory, score, or building cost?
 
@@ -108,7 +136,11 @@ Projects that require persistent late-join state should test and design around t
 
 ### Are individual instanced dynamic mesh conversions supported in multiplayer?
 
-Not yet. Individual ShatterKit instanced dynamic mesh hit conversion remains standalone-only in v0.3.1. It is intentionally rejected in networked worlds until source-instance removal and the converted dynamic baseline have a dedicated replication protocol.
+Yes, for the supported v0.3.2 conversion path. The server authorizes the hit, the same source ISM/HISM instance is hidden on each client, and clients rebuild the converted Dynamic Mesh baseline before applying the replicated Boolean event. Test project-specific collision profiles and join-in-progress requirements in a packaged multiplayer build.
+
+### Why can deterministic debris still differ from authoritative physics?
+
+Deterministic cosmetic debris assumes the peers use the same event input and relevant static collision environment. It deliberately ignores the converted source, surviving parent, and sibling runtime fragments that may finish async collision cooking on different local frames. It is not intended to synchronize gameplay-critical rigid-body contacts, player pushes, or server-owned pickups.
 
 ## Performance and Packaging
 
@@ -118,7 +150,7 @@ Start with small tool volumes, moderate source-mesh density, conservative collis
 
 ### Should I increase the maximum queue size or add multiple managers?
 
-One primary Target Manager is normally enough. ShatterKit Pro v0.3.1 supports queues up to 8192 operations, but a larger queue only stores more pending work; it does not make boolean processing free or automatically improve frame rate. Tune concurrency and request frequency before adding architectural complexity.
+One primary Target Manager is normally enough. ShatterKit Pro supports queues up to 8192 operations, but a larger queue only stores more pending work; it does not make boolean processing free or automatically improve frame rate. Tune concurrency and request frequency before adding architectural complexity.
 
 ### Why is performance poor with many destructible meshes and Virtual Shadow Maps?
 

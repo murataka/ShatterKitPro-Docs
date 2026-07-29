@@ -10,6 +10,7 @@ Runtime booleans can be expensive, so ShatterKit Pro includes queueing, async ex
 - Keep small debris GPU-instanced where possible.
 - Use target groups to apply simpler settings to background objects.
 - Test on packaged builds, not only in editor.
+- Remember that deterministic detached pieces spend local client CPU rather than network bandwidth; fixed-step catch-up is bounded but should still be profiled under heavy bursts.
 
 ## Async and Queueing
 
@@ -25,7 +26,7 @@ Recommended starting point:
 
 ## Packaging Notes
 
-The v0.2.8 plugin descriptor lists these supported target platforms:
+The v0.3.2 plugin descriptor lists these supported target platforms:
 
 - Win64
 - Android

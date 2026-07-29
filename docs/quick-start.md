@@ -55,9 +55,13 @@ Common inputs:
 - Debris policy.
 - Ignore actor or instigator when needed.
 
+The node exposes usable defaults, so a basic trace hit can be tested without constructing a custom Data Asset. For a named starting point, call `Make Request Destruction Preset` and choose Balanced, Projectile, Explosion, Breach, or Precision Cut; then modify any field before submitting the request.
+
 The default node behavior uses a simple box cutter derived from `ToolHalfExtentCm`. If a `ToolStaticMesh` is supplied, make sure the mesh is referenced by cooked content and is allowed by the target's network tool mesh whitelist when used in multiplayer.
 
 For the current stable Blueprint workflow, users usually do not need any extra ShatterKit function beyond `RequestDestruction (Hit)`. Use the included `TestActor` Blueprint class as the reference implementation.
+
+For an interactive zero-prep building workflow, open the LargeScale Level Design sample described in [Large-Scale and Zero-Prep Workflow](large-scale-workflow.md).
 
 ## 5. Test in PIE
 

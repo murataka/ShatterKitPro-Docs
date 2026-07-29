@@ -10,17 +10,21 @@ This repository contains public documentation only. It does not include plugin s
 
 - Runtime boolean operations: subtract, union, and intersect.
 - Blueprint-friendly `RequestDestruction (Hit)` workflow for gameplay tools and destructible targets.
+- Zero-prep runtime CSG workflows that do not require prechunking or a prepared destruction Data Asset.
 - Automatic island splitting after destruction.
-- Optional small debris generation through explicit Blueprint policies.
+- Optional small debris generation through explicit Blueprint policies, with impact-aware target-material selection.
 - GPU-instanced debris rendering paths for repeated small fragments.
-- Replicated runtime destruction with low bandwidth event replication.
-- Async and queued operation support for predictable gameplay behavior.
+- Authored transform arrays and exact per-instance destruction for ISM/HISM and ShatterKit instanced dynamic meshes.
+- Replicated runtime destruction with compact events and deterministic client-local detached-piece animation.
+- Async and queued operation support with reliable deferred-event resume for repeated hits.
+- A 13-map customer-facing sample set, including the interactive LargeScale Level Design district and editable RequestDestruction preset Blueprints.
 - Supported target platforms in the plugin descriptor: Win64, Android, and Linux.
 
 ## Documentation
 
 - [Quick Start](docs/quick-start.md)
 - [Blueprint Workflow](docs/blueprint-workflow.md)
+- [Large-Scale and Zero-Prep Workflow](docs/large-scale-workflow.md)
 - [Editor Mode](docs/editor-mode.md)
 - [Networking](docs/networking.md)
 - [Debris and Instancing](docs/debris-and-instancing.md)
@@ -31,7 +35,7 @@ This repository contains public documentation only. It does not include plugin s
 
 ## Requirements
 
-ShatterKit Pro v0.2.8 is packaged as an Unreal Engine code plugin and depends on these Unreal Engine plugins:
+ShatterKit Pro v0.3.2 is packaged as an Unreal Engine code plugin and depends on these Unreal Engine plugins:
 
 - GeometryScripting
 - GeometryProcessing
@@ -57,4 +61,4 @@ In gameplay, a hit request normally carries impact data, a tool transform, opera
 
 ## Documentation Status
 
-These docs currently cover the public v0.2.8 feature set and will be updated as the Fab listing and plugin releases evolve.
+These docs cover the public v0.3.2 feature set and will be updated as the Fab listing and plugin releases evolve.
