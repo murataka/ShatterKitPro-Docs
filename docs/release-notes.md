@@ -7,6 +7,7 @@ Highlights:
 - Adds the interactive LargeScale Level Design district for zero-prep HISM façade destruction.
 - Adds five editable RequestDestruction presets plus Interactive Range, Material Gallery, and Mixed Arena showcase maps, including thin hollow sphere and cylinder targets.
 - Makes exact ISM/HISM instance conversion available through the replicated destruction path.
+- Fixes client-side registration of replicated runtime-converted Dynamic Mesh targets so repeated multiplayer destruction continues after the first accepted hit.
 - Bakes non-unit instance scale into converted mesh vertices so world-space CSG remains consistent from every hit direction.
 - Makes client-local detached-piece motion deterministic with a shared event frame, stable seeds, fixed-step simulation, and consistent source/parent collision filtering.
 - Keeps cosmetic pieces local instead of adding per-frame transform and velocity replication.
