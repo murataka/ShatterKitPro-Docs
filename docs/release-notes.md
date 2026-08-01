@@ -1,5 +1,23 @@
 # Release Notes
 
+## v0.3.4
+
+Highlights:
+
+- Makes `Affect Nearby Components` use the custom tool mesh's real transformed world-space bounds while keeping the disabled mode scoped to `Hit.Component`.
+- Attaches repeated multiplayer destruction to stable island-local identities and tracks spawned islands through a root-owned pending/live/retired lifecycle without tick synchronization or per-frame fragment replication.
+- Keeps persistent split islands destructible while excluding lifespan-bound Boolean, intersection, and Voronoi pieces from later destruction requests.
+- Adds the independent `Spawn Boolean Result as Debris` request option and keeps `Small Debris Policy = Never` effective across repeated hits.
+- Expands the Blueprint `TestActor4` HUD with custom mesh, request behavior, debris, collision, and Voronoi controls; press `O` to toggle UI-only input.
+- Ships five self-contained customer-facing maps and removes release-facing C++ demo/test helpers that can be implemented in Blueprint.
+
+Compatibility and upgrade notes:
+
+- Plugin descriptor version is `14`; public version is `0.3.4`.
+- Internal API patch version is `1.3.14`.
+- Engine-matched Fab packages were built and validated with Unreal Engine 5.5.4, 5.6.1, 5.7.4, and 5.8.1 for Win64 and Android arm64+x64.
+- Use the package matching the project's exact Unreal Engine version and re-test project-specific multiplayer authority, collision profiles, and join-in-progress behavior after upgrading.
+
 ## v0.3.3
 
 Highlights:

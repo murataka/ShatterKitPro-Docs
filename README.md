@@ -15,9 +15,9 @@ This repository contains public documentation only. It does not include plugin s
 - Optional small debris generation through explicit Blueprint policies, with impact-aware target-material selection.
 - GPU-instanced debris rendering paths for repeated small fragments.
 - Authored transform arrays and exact per-instance destruction for ISM/HISM and ShatterKit instanced dynamic meshes.
-- Replicated runtime destruction with compact events and deterministic client-local detached-piece animation.
+- Replicated runtime destruction with compact events, target-local island attachment, and deterministic client-local detached-piece animation.
 - Async and queued operation support with reliable deferred-event resume for repeated hits.
-- A 13-map customer-facing sample set, including the interactive LargeScale Level Design district and editable RequestDestruction preset Blueprints.
+- A five-map customer-facing sample set covering Destruction Lab, Shatter Rush ASMR, Nanite conversion, Explosion Film, and Blueprint/PCG LargeScale Level Design.
 - Supported target platforms in the plugin descriptor: Win64, Android, and Linux.
 
 ## Documentation
@@ -35,12 +35,13 @@ This repository contains public documentation only. It does not include plugin s
 
 ## Requirements
 
-ShatterKit Pro v0.3.3 is packaged as an Unreal Engine code plugin and depends on these Unreal Engine plugins:
+ShatterKit Pro v0.3.4 is packaged as an Unreal Engine code plugin and depends on these Unreal Engine plugins:
 
 - GeometryScripting
 - GeometryProcessing
 - EnhancedInput
 - ProceduralMeshComponent
+- PCG
 
 The Fab project file for each supported engine version must be built with the matching Unreal Engine version and optional platform SDKs.
 
@@ -61,4 +62,4 @@ In gameplay, a hit request normally carries impact data, a tool transform, opera
 
 ## Documentation Status
 
-These docs cover the public v0.3.3 feature set and will be updated as the Fab listing and plugin releases evolve.
+These docs cover the public v0.3.4 feature set and will be updated as the Fab listing and plugin releases evolve.

@@ -8,7 +8,7 @@ ShatterKit Pro is an Unreal Engine plugin for runtime mesh boolean operations an
 
 ### Which Unreal Engine versions are supported?
 
-ShatterKit Pro v0.3.3 targets Unreal Engine 5.5, 5.6, 5.7, and 5.8. Install the package built for the exact Unreal Engine version used by your project; do not copy binaries from a different engine version.
+ShatterKit Pro v0.3.4 targets Unreal Engine 5.5, 5.6, 5.7, and 5.8. Install the package built for the exact Unreal Engine version used by your project; do not copy binaries from a different engine version.
 
 ### Which target platforms are supported?
 
@@ -20,11 +20,11 @@ ShatterKit Pro is a code plugin with a Blueprint-friendly gameplay API. A Bluepr
 
 ### Does the plugin require third-party content?
 
-No. The distributable samples use ShatterKit Pro content and Unreal Engine assets. The plugin depends on Unreal Engine's GeometryScripting, GeometryProcessing, EnhancedInput, and ProceduralMeshComponent plugins, which are enabled through the plugin descriptor.
+No. The distributable samples use ShatterKit Pro content and Unreal Engine assets. The plugin depends on Unreal Engine's GeometryScripting, GeometryProcessing, EnhancedInput, ProceduralMeshComponent, and PCG plugins, which are enabled through the plugin descriptor.
 
 ### What sample content is included?
 
-The customer-facing content includes 13 maps: Destruction Lab, Shatter Rush ASMR, Nanite Showcase, the Blueprint-only Explosion Film sequence, five individual RequestDestruction preset maps, an Interactive Range, Material Gallery, Mixed Arena, and the LargeScale Level Design district.
+The customer-facing package includes five maps: Destruction Lab, Shatter Rush ASMR, Nanite Showcase, the Blueprint-only Explosion Film sequence, and the Blueprint/PCG LargeScale Level Design district. Legacy authoring and test maps are excluded from Fab packages.
 
 ### Does ShatterKit Pro require prechunking or destruction Data Assets?
 
@@ -42,7 +42,7 @@ No. ShatterKit Pro can register ordinary static meshes as targets and convert el
 
 ### Which Blueprint node should I use?
 
-For the normal gameplay workflow, use `RequestDestruction (Hit)`. It accepts the hit result, tool size or optional tool mesh, tool transform, boolean configuration, impact settings, collision settings, and debris policy. The included `TestActor` Blueprint is the minimal reference implementation.
+For the normal gameplay workflow, use `RequestDestruction (Hit)`. It accepts the hit result, tool size or optional tool mesh, tool transform, boolean configuration, impact settings, collision settings, and debris policy. The included `TestActor4` Blueprint is the configurable reference implementation; press `O` to open or close its HUD.
 
 ### Do I have to fill every RequestDestruction parameter?
 
@@ -73,6 +73,14 @@ Check the following:
 - The tool volume actually intersects the target.
 - The tool transform is in world space and has a meaningful scale.
 - The operation was not skipped by a non-intersection or group filter.
+
+### What does Affect Nearby Components do?
+
+When disabled, only `Hit.Component` is processed. When enabled, ShatterKit Pro gathers eligible targets using the custom tool mesh's real transformed world-space bounds and submits each candidate to the Boolean pipeline. The original hit component is always included even if the spatial query misses it.
+
+### Why do I still see debris when Small Debris Policy is Never?
+
+`Never` suppresses optional small debris on every hit. `Spawn Boolean Result as Debris`, intersection debris, Voronoi output, and persistent split islands are separate behaviors; disable the corresponding option when those outputs are not wanted.
 - The queue is not full and the target is not permanently blocked by another operation.
 - A custom tool mesh is cooked and, for networking, whitelisted.
 
@@ -138,6 +146,8 @@ Projects that require persistent late-join state should test and design around t
 
 Yes. The server authorizes the hit, the same source ISM/HISM instance is hidden on each client, and clients rebuild the converted Dynamic Mesh baseline before applying the replicated Boolean event. Version 0.3.3 also registers that reconstructed runtime target on clients so later destruction events continue to resolve after the first hit. Test project-specific collision profiles and join-in-progress requirements in a packaged multiplayer build.
 
+Version 0.3.4 also attaches later operations to stable island-local identities after pieces split. A root-owned pending/live/retired registry preserves ordering without per-tick fragment transform replication.
+
 ### Why can deterministic debris still differ from authoritative physics?
 
 Deterministic cosmetic debris assumes the peers use the same event input and relevant static collision environment. It deliberately ignores the converted source, surviving parent, and sibling runtime fragments that may finish async collision cooking on different local frames. It is not intended to synchronize gameplay-critical rigid-body contacts, player pushes, or server-owned pickups.
@@ -166,7 +176,7 @@ The custom tool mesh was likely not cooked or could not be resolved. Reference t
 
 ### Is Voronoi or prefracture production-ready?
 
-Voronoi/prefracture is still in development. Use the runtime boolean, island-splitting, and debris workflows as the current production path, and validate any prefracture workflow carefully before depending on it in shipped content.
+Request-scoped Voronoi intersection fracture is exposed in Blueprint and in the `TestActor4` HUD. It partitions the removed intersection volume and exposes cell count, gap, piece limits, impulse, and lifetime controls. Validate source meshes and performance on target hardware; editor-authored prefracture workflows should likewise be tested before production use.
 
 ## Support
 

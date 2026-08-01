@@ -8,13 +8,13 @@ Open:
 
 `/ShatterkitPro/ShatterkitPro/Samples/LargeScaleLevelDesign/Maps/LV_SKP_LargeScale_LevelDesign`
 
-The map contains a generated building district assembled from HISM façade modules. A hit resolves one exact source instance, removes that instance, creates a runtime Dynamic Mesh target, and applies the selected `RequestDestruction` profile.
+The map contains an authored HISM district plus a real PCG-spawned row of five complete Blueprint buildings. A hit resolves one exact source instance, removes that instance, creates a runtime Dynamic Mesh target, and applies the selected `RequestDestruction` configuration.
 
 The showcase demonstrates:
 
 - Large HISM instance counts.
 - Exact-instance conversion at the impact point.
-- Projectile, Breach, Explosion, Precision Cut, and Balanced presets.
+- Custom tool mesh selection, scale, nearby-target fan-out, debris, collision, and Voronoi controls through `TestActor4`.
 - Runtime CSG without prechunking or a required Data Asset.
 - Resettable, repeatable level-design testing.
 - Replicated source-instance removal and deterministic client-local detached pieces.
@@ -22,9 +22,7 @@ The showcase demonstrates:
 ## Controls
 
 - `LMB` or `RMB`: fire.
-- `F` or `Tab`: focus the next generated façade or direct-placement target.
-- `R`: reset the district.
-- `M`: cycle the destruction profile.
+- `O`: open or close the configuration HUD.
 - `WASD`: move.
 - `E` / `Q`: move vertically.
 - `Shift`: sprint.
@@ -33,7 +31,7 @@ The showcase demonstrates:
 
 ## Blueprint Entry Points
 
-The supplied `BP_SKP_LargeScale_LevelDesign` and `BP_SKP_LargeScale_Controller` assets expose the showcase as editable Blueprint content. The reusable low-level tracing, conversion, generated-geometry, and destruction operations live in the plugin runtime; project-specific input routing and presentation can remain in Blueprint.
+The supplied `BP_SKP_LargeScale_LevelDesign`, `BP_SKP_PCG_RowHost`, and `BP_SKP_PCG_WholeBuilding` assets expose the showcase as editable Blueprint content. `PCG_SKP_WholeBuilding_Row` uses a real PCG Create Points -> Spawn Actor graph. The reusable destruction, conversion, target, and instancing operations live in the plugin runtime; showcase input and presentation remain in Blueprint.
 
 For a production level:
 
@@ -45,6 +43,8 @@ For a production level:
 6. Measure queue, CSG, collision-cook, and rendering cost on target hardware.
 
 `bRequireRegisteredTarget` can enforce authored target membership. Auto-conversion options can be enabled for workflows where eligible scene meshes should become destructible on demand.
+
+With `Affect Nearby Components` disabled, only `Hit.Component` is processed. When enabled, candidate collection uses the custom tool mesh's actual transformed world-space bounds. The hit component is always retained even when the spatial query misses it; each candidate is then submitted to the Boolean pipeline, where a non-intersection can produce an empty/no-change result.
 
 ## Scaled Instances
 

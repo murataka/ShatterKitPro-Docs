@@ -26,6 +26,7 @@ Typical replicated event data includes:
 - Seed or deterministic operation data when needed.
 - A shared simulation start frame for client-local detached pieces.
 - Source instance/collision identity for converted ISM/HISM targets.
+- Stable island identity and the tool transform relative to that island for hits on detached persistent pieces.
 - Material or group filters when used.
 
 ## Why This Matters
@@ -41,6 +42,12 @@ In v0.3.2 the server can authorize exact-instance conversion for supported ISM/H
 Version 0.3.3 registers that reconstructed runtime target with the client target subsystem and manager. Later replicated destruction events can therefore resolve and modify the same target instead of stopping after the first accepted hit.
 
 Scaled source instances are rebuilt from the same baked scale on every peer. Detached local pieces ignore the converted source and surviving parent during their cosmetic trace simulation, avoiding different collision-cook timing from changing their trajectories.
+
+## Detached Island Lifecycle
+
+Version 0.3.4 routes persistent detached-island hits through the replicated root target while retaining the island id and target-local tool transform. A root-owned lifecycle registry tracks spawned islands as `Pending`, `Live`, or `Retired`, so nested islands remain addressable even after an intermediate parent is destroyed. An ordered event for a deterministically retired island is consumed as a no-op instead of blocking every later event.
+
+This does not add tick synchronization, per-frame fragment transforms, or a movement RPC. Cosmetic motion remains client-local; only accepted destruction events and the compact attachment data are replicated.
 
 ## Practical Guidance
 

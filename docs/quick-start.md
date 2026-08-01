@@ -10,6 +10,7 @@ Make sure the project has the required Unreal Engine plugins enabled:
 - GeometryProcessing
 - EnhancedInput
 - ProceduralMeshComponent
+- PCG
 
 The ShatterKit Pro plugin descriptor enables these dependencies automatically when the plugin is installed.
 
@@ -24,7 +25,7 @@ Important target settings:
 - Collision rebuild: enabled when the target needs gameplay collision after the hit.
 - Debris policy: choose the behavior that matches the target and game mode.
 
-For a fast smoke test, place the supplied `TestActor` demo Blueprint in a level and aim it at a destructible target. The Blueprint is documented directly in its Event Graph and shows the minimal camera-trace-to-destruction flow.
+For a fast smoke test, place the supplied `TestActor4` demo Blueprint in a level and aim it at a destructible target. Press `O` for its request-configuration HUD; closing the HUD restores gameplay input.
 
 The easiest production setup is to open `ShatterkitPro Targets` editor mode, right-click the actors that should be destructible, and add them to a target group. Those grouped targets are then eligible for runtime destruction requests.
 
@@ -53,13 +54,15 @@ Common inputs:
 - Operation, usually Subtract for destruction.
 - Impact speed.
 - Debris policy.
+- Affect nearby components.
+- Optional Boolean-result debris and Voronoi intersection fracture.
 - Ignore actor or instigator when needed.
 
 The node exposes usable defaults, so a basic trace hit can be tested without constructing a custom Data Asset. For a named starting point, call `Make Request Destruction Preset` and choose Balanced, Projectile, Explosion, Breach, or Precision Cut; then modify any field before submitting the request.
 
 The default node behavior uses a simple box cutter derived from `ToolHalfExtentCm`. If a `ToolStaticMesh` is supplied, make sure the mesh is referenced by cooked content and is allowed by the target's network tool mesh whitelist when used in multiplayer.
 
-For the current stable Blueprint workflow, users usually do not need any extra ShatterKit function beyond `RequestDestruction (Hit)`. Use the included `TestActor` Blueprint class as the reference implementation.
+For the current stable Blueprint workflow, users usually do not need any extra ShatterKit function beyond `RequestDestruction (Hit)`. Use the included `TestActor4` Blueprint class as the configurable reference implementation.
 
 For an interactive zero-prep building workflow, open the LargeScale Level Design sample described in [Large-Scale and Zero-Prep Workflow](large-scale-workflow.md).
 

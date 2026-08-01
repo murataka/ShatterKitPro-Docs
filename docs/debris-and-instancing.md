@@ -12,9 +12,13 @@ Use islands for:
 - Gameplay pieces that need collision.
 - Destructible walls, blocks, or props where the broken shape matters.
 
+Persistent split islands can receive later destruction requests. Split pieces configured with a lifespan, Boolean-result debris, intersection debris, and Voronoi output are cosmetic and are excluded from future target selection.
+
 ## Small Debris
 
 Small debris is used for impact detail. It can be generated when a hit happens, according to the selected `ESKitSmallDebrisSpawnPolicy`.
+
+`Spawn Boolean Result as Debris` is a separate request option. It does not override the selected small-debris policy: `Never` continues to suppress optional small debris across repeated hits.
 
 When target-material debris and hit-material preference are enabled, ShatterKit Pro selects the material from the dynamic-mesh triangle nearest the impact point. If that triangle or material cannot be resolved, material slot zero remains the fallback.
 
@@ -49,6 +53,7 @@ In multiplayer these cosmetic pieces remain local instead of replicating transfo
 
 ## Choosing a Policy
 
+- `Never`: disable optional small debris, including during repeated hits.
 - `Always`: best for demos and hero moments.
 - `OnlyWhenBigPartDestroyed`: good default for gameplay when debris should imply a meaningful break.
 - `RareRandom`: useful for large worlds and repeated hits; the chance is deterministic per hit input.

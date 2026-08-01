@@ -26,7 +26,7 @@ Recommended starting point:
 
 ## Packaging Notes
 
-The v0.3.2 plugin descriptor lists these supported target platforms:
+The v0.3.4 plugin descriptor lists these supported target platforms:
 
 - Win64
 - Android
@@ -57,3 +57,4 @@ The following Unreal Engine plugins are required:
 - GeometryProcessing
 - EnhancedInput
 - ProceduralMeshComponent
+- PCG

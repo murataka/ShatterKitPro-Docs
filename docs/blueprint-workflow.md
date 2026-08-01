@@ -4,7 +4,7 @@ ShatterKit Pro is designed so common runtime destruction can be driven from Blue
 
 For the current stable workflow, `RequestDestruction (Hit)` is the main Blueprint function you need. Call it from any runtime gameplay moment where you have a hit result, such as weapon fire, projectile impact, melee overlap, or a scripted event. ShatterKit Pro will process actors that have been marked as targets or assigned to target groups with the `ShatterkitPro Targets` editor mode.
 
-In normal Blueprint usage, you should not need to call extra low-level ShatterKit functions. Add destructible actors to target groups in the editor, then call `RequestDestruction (Hit)` at runtime with the hit and tool settings. For a working reference, inspect the included `TestActor` Blueprint class and its documented Event Graph.
+In normal Blueprint usage, you should not need to call extra low-level ShatterKit functions. Add destructible actors to target groups in the editor, then call `RequestDestruction (Hit)` at runtime with the hit and tool settings. For a working reference, inspect the included `TestActor4` Blueprint and its configurable HUD.
 
 ## Recommended Flow
 
@@ -16,7 +16,7 @@ In normal Blueprint usage, you should not need to call extra low-level ShatterKi
 6. Call `RequestDestruction (Hit)`.
 7. Let the target apply the boolean, split islands, and spawn debris.
 
-The included `TestActor` Blueprint demonstrates this flow with a left mouse button input, camera trace, branch on trace hit, and a single `RequestDestruction (Hit)` call. Its Event Graph contains in-editor comment blocks explaining the setup.
+The included `TestActor4` Blueprint demonstrates this flow with a camera trace and a single `RequestDestruction (Hit)` call. Press `O` to toggle its HUD; while open, the controller switches to UI-only input so custom tool mesh, scale, request behavior, collision, debris, and Voronoi options can be edited.
 
 ## RequestDestruction (Hit)
 
@@ -29,6 +29,9 @@ Common fields on the node:
 - `Config.SmallDebrisPolicy`: when to request small debris.
 - `Config.RareSmallDebrisChance`: chance used by `RareRandom`.
 - `Config.SmallDebrisGroups`: tags/groups used by `SelectedGroupsOnly`.
+- `Config.bSpawnBooleanResultAsDebris`: independently spawns the removed Boolean result as debris.
+- `Config.bAffectNearbyComponents`: processes every eligible target inside the custom tool mesh's transformed world-space bounds; when disabled, only `Hit.Component` is processed.
+- Voronoi intersection settings: optional cell count, gap, minimum triangles, maximum pieces, impact bias, impulse, and lifetime for partitioning the removed `Target ∩ Tool` volume.
 - `Config.bAutoDestroySplitPieces`: whether detached split pieces can be cleaned up automatically.
 - `ToolStaticMesh`: optional custom cutter mesh.
 - `ToolWorldTransform`: world-space cutter location, rotation, and scale.
@@ -55,6 +58,7 @@ Blueprints can choose a small debris policy instead of a simple boolean flag.
 
 Recommended policies:
 
+- `Never`: suppress optional small debris on every hit, including repeated hits.
 - `Always`: use for high-impact showcase targets.
 - `OnlyWhenBigPartDestroyed`: use for cleaner gameplay where every scratch should not emit debris.
 - `RareRandom`: use for large scenes where debris should be occasional; controlled by `RareSmallDebrisChance`.
@@ -80,6 +84,8 @@ The intended designer workflow is simple: use `ShatterkitPro Targets` editor mod
 In v0.3.2 this path supports the replicated destruction flow: the server authorizes the request, clients hide the same source instance, rebuild the converted baseline, and apply the same Boolean event locally.
 
 Version 0.3.3 also registers the reconstructed client target for subsequent replicated hits, fixing the case where multiplayer destruction could stop after the first accepted request.
+
+Version 0.3.4 keeps later hits attached to stable island-local identities after a target splits. Persistent islands stay destructible; lifespan-bound Boolean, intersection, and Voronoi pieces are cosmetic and intentionally reject future destruction requests.
 
 Non-unit instance scale is baked into the converted mesh while the runtime actor stays at unit scale. This keeps side impacts and other world-space CSG operations consistent with the visible pre-scaled source.
 
